@@ -1,0 +1,31 @@
+using Pool.Runtime;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Initializes the static PoolServiceUtilities once, before any other script uses it (no DI).
+    /// Put it on an object in the first scene and assign the PoolConfig asset.
+    /// </summary>
+    [DefaultExecutionOrder(-1000)]
+    public sealed class PoolBootstrap : MonoBehaviour
+    {
+        #region Fields
+        [Header("Pool Bootstrap Fields")]
+        [SerializeField] private PoolConfig poolConfig;
+        private static bool _isInitialized;
+        #endregion
+
+        #region Core
+        private void Awake()
+        {
+            if (_isInitialized)
+                return;
+
+            PoolServiceUtilities.Initialize(poolConfig);
+
+            _isInitialized = true;
+        }
+        #endregion
+    }
+}

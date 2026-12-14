@@ -1,0 +1,38 @@
+using Pool.Runtime;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Pooled plain C# __NAME__. Created with new __NAME__() by the pool: keep a public parameterless constructor.
+    /// Add a PoolDatum for it to the PoolConfig (Is Mono off, ClassType = __NAME__, Maximum Size >= 1).
+    /// </summary>
+    public sealed class __NAME__ : PurePoolable
+    {
+        #region Fields
+        // TODO: runtime data, e.g. private int _value;
+        #endregion
+
+        #region Core
+        public override void OnCreated() { }
+
+        public override void OnGetFromPool() { }
+
+        public override void OnReturnToPool()
+        {
+            // TODO: clear all data and references (callbacks, targets) so nothing is kept alive.
+        }
+
+        public override void OnDestroyed() { }
+        #endregion
+
+        #region Executes
+        /// <summary>
+        /// Call right after GetPure to fill the object with data.
+        /// </summary>
+        public void Setup()
+        {
+            // TODO: assign data passed by the caller.
+        }
+        #endregion
+    }
+}

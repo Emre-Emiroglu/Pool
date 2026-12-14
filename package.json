@@ -1,8 +1,8 @@
 {
   "name": "com.emreemiroglu.pool",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "Pool",
-  "description": "Pool provides a modular object pool system for Unity, creating and managing pools for MonoBehaviour and pure C# classes.",
+  "description": "Pool provides a modular object pool system for Unity, creating and managing pools for MonoBehaviour and pure C# classes. Ships with an AI agent skill.",
   "author": {
     "name": "Emre Emiroglu",
     "email": "emirogluemre08@gmail.com",
@@ -10,7 +10,10 @@
   },
   "keywords": [
     "pool",
-    "unity"
+    "unity",
+    "ai",
+    "claude",
+    "skill"
   ],
   "repository": {
     "type": "git",
