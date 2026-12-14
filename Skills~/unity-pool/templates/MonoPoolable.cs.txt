@@ -1,0 +1,76 @@
+using Pool.Runtime;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Pooled __NAME__. Put this component on the prefab root and add a PoolDatum for it to the PoolConfig
+    /// (Is Mono on, Mono Prefab = the prefab, ClassType = __NAME__, Maximum Size >= 1).
+    /// </summary>
+    public sealed class __NAME__ : MonoPoolable
+    {
+        #region Fields
+        [Header("__NAME__ Fields")]
+        [SerializeField] private float lifeTime = 2f;
+        private float _remainingTime;
+        private bool _isInUse;
+        #endregion
+
+        #region Core
+        /// <summary>
+        /// Called once per instance, right after Instantiate. Cache components here.
+        /// </summary>
+        public override void OnCreated()
+        {
+            // TODO: cache components, e.g. _rigidbody = GetComponent<Rigidbody>();
+        }
+
+        /// <summary>
+        /// Called on every get (also during pre-warm), BEFORE the GameObject is activated.
+        /// </summary>
+        public override void OnGetFromPool() => _remainingTime = lifeTime;
+
+        /// <summary>
+        /// Called on every release, BEFORE the GameObject is deactivated. Reset all runtime state here.
+        /// </summary>
+        public override void OnReturnToPool()
+        {
+            _isInUse = false;
+
+            // TODO: reset velocities, timers, targets, event subscriptions, tweens...
+        }
+
+        /// <summary>
+        /// Called when the pool destroys this instance (DestroyAll, or released while the pool is full).
+        /// </summary>
+        public override void OnDestroyed() { }
+        #endregion
+
+        #region Executes
+        /// <summary>
+        /// Call right after GetMono: places the object and starts its behaviour.
+        /// </summary>
+        public void Setup(Vector3 position, Quaternion rotation)
+        {
+            transform.SetPositionAndRotation(position, rotation);
+
+            _isInUse = true;
+        }
+
+        private void Despawn() => PoolServiceUtilities.ReleaseMono(this);
+        #endregion
+
+        #region Update
+        private void Update()
+        {
+            if (!_isInUse)
+                return;
+
+            _remainingTime -= Time.deltaTime;
+
+            if (_remainingTime <= 0f)
+                Despawn();
+        }
+        #endregion
+    }
+}
